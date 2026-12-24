@@ -1,39 +1,41 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        int i,j,k,n=nums.length;
-        List<List<Integer>> result=new ArrayList<>();
+        int n=nums.length;
+        List<List<Integer>> list=new ArrayList<>();
+        int i=0;
+        int j=i+1;
+        int k=n-1;
         Arrays.sort(nums);
-        i=0;
-        while(i<n){
-            if (i > 0 && nums[i] == nums[i - 1]) {
+        while(i<n-2){
+            if(i>0 && nums[i]==nums[i-1]){
                 i++;
-                 continue;
-                    }
+                continue;
+            }
             j=i+1;
             k=n-1;
             while(j<k){
-               int sum = (nums[i]+nums[j]+nums[k]);
+                int sum=nums[i]+nums[j]+nums[k];
                 if(sum==0){
-                    List<Integer> list =new ArrayList<>();
-                    list.add(nums[i]);
-                    list.add(nums[j]);
-                    list.add(nums[k]);
-                    result.add(list);
-                    j++;
-                    k--;
+                List<Integer> temp=new ArrayList<>();
+                temp.add(nums[i]);
+                temp.add(nums[j]);
+                temp.add(nums[k]);
+                list.add(temp);
+                j++;
+                k--;
                 while(j<k && nums[j]==nums[j-1]) j++;
                 while(j<k && nums[k]==nums[k+1]) k--;
                 }
-                
-                else if(sum>0){
-                    k--;
-                }
-                else{
+                else if(sum<0){
                     j++;
                 }
+                else{
+                    k--;
+                }
+                
             }
             i++;
         }
-        return result;
+        return list;
     }
 }
